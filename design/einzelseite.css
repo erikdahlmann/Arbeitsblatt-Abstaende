@@ -1,0 +1,55 @@
+/* Gemeinsames Aussehen der Einzelseiten für Q1, Q2 und LK (Extremwertprobleme, Übungen zur 1. Klausur,
+   Arbeitsblatt Abstände, Musterlösung 2. Klausur, Stochastik-Wiederholung).
+   Wird nach dem eigenen <style> der Seite geladen. Nur hier ändern, dann python3 einbauen_einzelseiten.py */
+@font-face { font-family: "Fira Sans"; font-weight: 400; font-display: swap; src: url("schrift/FiraSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-weight: 500; font-display: swap; src: url("schrift/FiraSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-weight: 600 700; font-display: swap; src: url("schrift/FiraSans-SemiBold.woff2") format("woff2"); }
+:root { --papier: #fff; --karte: #fff; --flaeche: #f5f7f9; --hell: #e9f0f5; --band: #6f9fc0; --tinte: #263442; --grau: #5a6773; --linie: #dfe5ea; --rand: #b4c0ca; --rot: #b8473f; --blau: #3a6c96; --gelb: #dfae4a; --gruen: #3f7f63; --balken: #d3dbe2;
+  --rot-text: #b8473f; --gruen-text: #3f7f63; --gelb-text: #7a5a12; --schatten: none; --rund: 7px;
+  --bg: #fff; --paper: #fff; --ink: #263442; --mute: #5a6773; --muted: #5a6773; --line: #dfe5ea; --accent: #3a6c96; --amber: #dfae4a; --ok: #3f7f63; --serif: "Fira Sans", sans-serif; --sans: "Fira Sans", sans-serif; }
+body, button, input, .ui { font-family: "Fira Sans", "Helvetica Neue", Arial, sans-serif; }
+body { background: #fff; color: var(--tinte); }
+a { color: var(--blau); }
+:focus-visible { outline: 3px solid var(--band); outline-offset: 2px; }
+
+/* Kopf: heller Streifen über die ganze Breite */
+header.breite, header.top { width: 100%; max-width: none; margin: 0 0 28px; background: var(--hell); color: var(--tinte); padding: 46px max(16px, calc((100% - var(--seite, 1000px)) / 2)) 38px; }
+header.top .wrap { max-width: none; padding: 0; }
+.marke:not(li .marke):not(.schritt .marke), header.top .kurs { display: block; padding: 0; background: none; border-radius: 0; color: var(--grau); font: 400 16px/1.4 "Fira Sans", sans-serif; letter-spacing: 0; text-transform: none; opacity: 1; }
+header h1, header.top h1 { margin: 8px 0 10px; max-width: 18em; font-size: clamp(32px, 4.6vw, 48px); line-height: 1.1; font-weight: 600; letter-spacing: -.01em; }
+header h1 span { color: inherit; }
+.unterzeile, header.top p { max-width: 40em; margin: 0; font-size: 18px; color: var(--tinte); opacity: 1; }
+h2, h3 { font-weight: 600; }
+
+/* Kästen und Aufgaben */
+.kasten { padding: 20px 24px; border: 0; border-radius: var(--rund); background: var(--flaeche); box-shadow: none; }
+.intro { border: 0; border-radius: var(--rund); background: var(--flaeche); color: var(--tinte); }
+.aufgabe, article.aufgabe { padding: 30px 0 0; border: 0; border-top: 1px solid var(--linie); border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.nummer, .kopf .id { width: auto; min-width: 42px; height: 42px; padding: 0 10px; border-radius: var(--rund); display: inline-grid; place-items: center; background: var(--hell); color: var(--tinte); font: 600 18px "Fira Sans", sans-serif; letter-spacing: 0; }
+.aufgabe.geloest .nummer { background: var(--gruen); color: #fff; }
+.stufe { padding: 0; background: none; color: var(--grau); font-weight: 400; font-size: 15px; }
+.merk, .ergebnis { border-radius: var(--rund); background: var(--hell); }
+
+/* Knöpfe */
+.knopf { padding: 10px 16px; border: 1px solid var(--tinte); border-radius: var(--rund); background: var(--tinte); color: #fff; font-weight: 500; }
+.knopf.hell { background: #fff; border-color: var(--rand); color: var(--tinte); }
+.reiter button, .filter button, .alle, .bar button { padding: 8px 14px; border: 1px solid var(--rand); border-radius: var(--rund); background: #fff; color: var(--tinte); font-weight: 500; }
+.reiter button[aria-pressed="true"], .filter button[aria-pressed="true"] { background: var(--hell); border-color: var(--band); color: var(--tinte); }
+.leiste { background: #fff; backdrop-filter: none; }
+.fbalken, .fbalken div { height: 6px; border-radius: 3px; } .fbalken div { background: var(--band); }
+
+/* Hinweise und Lösungen */
+details, details.loesung { margin-top: 10px; padding: 0; border: 1px solid var(--linie); border-radius: var(--rund); background: #fff; }
+details > summary, details.loesung > summary { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 16px; border: 0; background: none; border-radius: var(--rund); color: var(--tinte); font: 500 17px/1.4 "Fira Sans", sans-serif; }
+details.tipp > summary { color: var(--tinte); }
+details > summary::before, details.loesung > summary::before { content: ""; flex: none; width: 7px; height: 7px; border: solid var(--blau); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+details[open] > summary::before, details[open].loesung > summary::before { transform: rotate(45deg); }
+details[open] > summary { background: var(--hell); border-radius: 6px 6px 0 0; }
+details.tipp > .innen, .lsg { padding: 12px 18px 14px; margin: 0; }
+.loesung.zeigen { border-radius: var(--rund); background: #fff; } .loesung h4 { color: var(--tinte); }
+input.ein, .vft input { border-color: var(--rand); background: #fff; } input.ein { border-radius: var(--rund); }
+input.ein:focus, .vft input:focus { outline: 2px solid var(--band); border-color: var(--band); }
+table.vft th { background: var(--flaeche); } table.vft th, table.vft td { border-color: var(--linie); } table.vft td.rand, table.vft th.summe { background: var(--flaeche); }
+.opt { border: 1px solid var(--rand); border-radius: var(--rund); background: #fff; } .opt.sel { background: var(--hell); border-color: var(--band); }
+.chip, .kbd { background: var(--hell); border: 0; border-radius: 5px; }
+@media print { header.breite, header.top { background: none; padding: 0 0 10px; } }

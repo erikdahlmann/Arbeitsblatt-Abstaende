@@ -9,15 +9,15 @@
 <script defer src="vendor/katex/katex.min.js"></script>
 <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
 <style>
-  :root{--ink:#22201c;--muted:#6b665d;--line:#d8d2c4;--accent:#3a5a78;--paper:#faf8f3;--amber:#c9821a;--ok:#2e8b57}
+  :root{--ink:#263442;--muted:#5a6773;--line:#dfe5ea;--accent:#3a6c96;--paper:#f5f7f9;--amber:#dfae4a;--ok:#3f7f63}
   *{box-sizing:border-box}
-  body{margin:0;background:#e9e5db;color:var(--ink);
+  body{margin:0;background:#f5f7f9;color:var(--ink);
        font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:11.5pt;line-height:1.55}
   .ui{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
   .bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;
        display:flex;gap:10px;align-items:center;font-family:-apple-system,sans-serif;font-size:.85rem;z-index:5}
   .bar button{font:inherit;padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
-  .bar button:hover{border-color:var(--accent);background:#eef3f7}
+  .bar button:hover{border-color:var(--accent);background:#e9f0f5}
   .bar span{color:var(--muted)}
   #warn{display:none;background:#fdeeec;border-bottom:1px solid #f0c8c2;padding:9px 16px;
         font-family:-apple-system,sans-serif;font-size:.84rem;color:#8c2d22}
@@ -31,14 +31,14 @@
      color:var(--muted);margin:20px 0 8px;font-weight:600}
   .geg{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 16px;margin:10px 0}
   .geg table{border-collapse:collapse;width:100%}
-  .geg td{padding:7px 6px;vertical-align:middle;border-bottom:1px solid #efeade}
+  .geg td{padding:7px 6px;vertical-align:middle;border-bottom:1px solid #dfe5ea}
   .geg tr:last-child td{border-bottom:none}
   .geg td:first-child{white-space:nowrap;color:var(--muted);
        font-family:-apple-system,sans-serif;font-size:.82rem;width:34%}
   .auf{margin:15px 0 0}
   .auf .nr{font-weight:700;color:var(--accent)}
   .platz{border-bottom:1px dotted var(--line);height:1.45cm}
-  .hinweis{border-left:3px solid var(--amber);background:#fdf6e8;padding:10px 14px;border-radius:0 8px 8px 0;
+  .hinweis{border-left:3px solid var(--amber);background:#f5f7f9;padding:10px 14px;border-radius:0 8px 8px 0;
            font-size:.95em;margin:16px 0}
   /* Nur die Schrägbild-Grafik, NICHT die winzigen SVGs, die KaTeX für Klammern
      und Vektorpfeile erzeugt – eine ungezielte svg-Regel zerstört den Formelsatz. */
@@ -57,6 +57,14 @@
     .blatt:last-child{page-break-after:auto}
     body.nurAufgabe .loesungsblatt{display:none}
   }
+</style>
+<link rel="stylesheet" href="design/einzelseite.css">
+<style>
+  .blatt { box-shadow: none; border: 1px solid var(--linie); } .kopf { border-bottom-width: 1px; }
+  h2, .verf { text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 1rem; color: var(--tinte); } .geg { border: 0; }
+  .hinweis { border: 0; border-radius: var(--rund); }
+  @media screen and (max-width: 860px) { .blatt { width: auto; min-height: 0; margin: 12px; padding: 20px 16px; } .bar { flex-wrap: wrap; } .geg { padding: 6px 4px; } .geg table { display: block; overflow-x: auto; } .geg td:first-child { white-space: normal; } .katex-display { overflow-x: auto; overflow-y: hidden; } }
+  @media print { .blatt { border: 0; } }
 </style>
 </head>
 <body>
@@ -86,27 +94,27 @@
   </table></div>
 
   <svg class="figur" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">
-<defs><marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b665d"/></marker></defs>
-<rect width="780" height="600" fill="#faf8f3"/>
-<polygon points="273.0,87.9 452.3,267.2 247.9,352.1 68.6,172.8" fill="#3a5a78" opacity="0.14" stroke="#3a5a78" stroke-width="1.6"/>
-<text x="368.7" y="181.5" font-size="17" fill="#3a5a78" font-weight="700">E</text>
-<text x="384.7" y="181.5" font-size="12.5" fill="#3a5a78">Brückenplatte</text>
-<line x1="153.5" y1="446.5" x2="542.0" y2="446.5" stroke="#6b665d" stroke-width="1.5" marker-end="url(#ax)"/>
-<text x="550.0" y="450.5" font-size="13" fill="#6b665d">x₂</text>
-<line x1="153.5" y1="446.5" x2="153.5" y2="58.0" stroke="#6b665d" stroke-width="1.5" marker-end="url(#ax)"/>
-<text x="151.5" y="50.0" font-size="13" fill="#6b665d">x₃</text>
-<line x1="153.5" y1="446.5" x2="58.0" y2="542.0" stroke="#6b665d" stroke-width="1.5" marker-end="url(#ax)"/>
-<text x="42.0" y="556.0" font-size="13" fill="#6b665d">x₁</text>
-<line x1="142.9" y1="397.4" x2="258.5" y2="371.4" stroke="#22201c" stroke-width="2.6"/>
-<text x="267.5" y="376.4" font-size="16" fill="#22201c" font-weight="700">g</text>
-<line x1="311.6" y1="467.7" x2="427.2" y2="441.7" stroke="#22201c" stroke-width="2.2" stroke-dasharray="9 5"/>
-<text x="436.2" y="446.7" font-size="16" fill="#22201c" font-weight="700">h₁</text>
-<line x1="463.0" y1="316.4" x2="181.4" y2="119.7" stroke="#c9821a" stroke-width="2.6"/>
-<text x="472.0" y="321.4" font-size="16" fill="#c9821a" font-weight="700">h₂</text>
-<circle cx="111.0" cy="339.5" r="5.5" fill="#2e8b57"/>
-<text x="121.0" y="335.5" font-size="15" fill="#2e8b57" font-weight="700">M</text>
-<text x="137.0" y="335.5" font-size="12.5" fill="#2e8b57">Gerüstspitze</text>
-<text x="20" y="26" font-size="12.5" fill="#6b665d">Schrägbild · 1 Einheit = 10 m · zur Orientierung, nicht zum Ablesen</text>
+<defs><marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6773"/></marker></defs>
+<rect width="780" height="600" fill="#f5f7f9"/>
+<polygon points="273.0,87.9 452.3,267.2 247.9,352.1 68.6,172.8" fill="#3a6c96" opacity="0.14" stroke="#3a6c96" stroke-width="1.6"/>
+<text x="368.7" y="181.5" font-size="17" fill="#3a6c96" font-weight="700">E</text>
+<text x="384.7" y="181.5" font-size="12.5" fill="#3a6c96">Brückenplatte</text>
+<line x1="153.5" y1="446.5" x2="542.0" y2="446.5" stroke="#5a6773" stroke-width="1.5" marker-end="url(#ax)"/>
+<text x="550.0" y="450.5" font-size="13" fill="#5a6773">x₂</text>
+<line x1="153.5" y1="446.5" x2="153.5" y2="58.0" stroke="#5a6773" stroke-width="1.5" marker-end="url(#ax)"/>
+<text x="151.5" y="50.0" font-size="13" fill="#5a6773">x₃</text>
+<line x1="153.5" y1="446.5" x2="58.0" y2="542.0" stroke="#5a6773" stroke-width="1.5" marker-end="url(#ax)"/>
+<text x="42.0" y="556.0" font-size="13" fill="#5a6773">x₁</text>
+<line x1="142.9" y1="397.4" x2="258.5" y2="371.4" stroke="#263442" stroke-width="2.6"/>
+<text x="267.5" y="376.4" font-size="16" fill="#263442" font-weight="700">g</text>
+<line x1="311.6" y1="467.7" x2="427.2" y2="441.7" stroke="#263442" stroke-width="2.2" stroke-dasharray="9 5"/>
+<text x="436.2" y="446.7" font-size="16" fill="#263442" font-weight="700">h₁</text>
+<line x1="463.0" y1="316.4" x2="181.4" y2="119.7" stroke="#dfae4a" stroke-width="2.6"/>
+<text x="472.0" y="321.4" font-size="16" fill="#dfae4a" font-weight="700">h₂</text>
+<circle cx="111.0" cy="339.5" r="5.5" fill="#3f7f63"/>
+<text x="121.0" y="335.5" font-size="15" fill="#3f7f63" font-weight="700">M</text>
+<text x="137.0" y="335.5" font-size="12.5" fill="#3f7f63">Gerüstspitze</text>
+<text x="20" y="26" font-size="12.5" fill="#5a6773">Schrägbild · 1 Einheit = 10 m · zur Orientierung, nicht zum Ablesen</text>
 </svg>
 
   <h2>Aufgaben</h2>
